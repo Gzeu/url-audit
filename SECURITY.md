@@ -1,7 +1,11 @@
-# Politica de securitate — url-audit
+# Security Policy
 
-## Raportarea vulnerabilităților
-Nu deschide un issue public pentru probleme de securitate. Folosește GitHub Private Vulnerability Reporting: https://github.com/Gzeu/url-audit/security/advisories/new
+## Supported versions
 
-## Răspuns
-Confirm primirea în maximum 7 zile și lucrez la remediere înainte de orice divulgare publică.
+The latest commit on `main` receives security fixes.
+
+## Reporting a vulnerability
+
+Please use GitHub's private **Report a vulnerability** feature in the Security tab of this repository. Do not open public issues for security reports. Include reproduction steps and the affected commit.
+
+This tool processes local text only; it never transmits your files or diffs to any external service.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>URL Audit</title>
+  <meta name="description" content="Extract URLs from text or configs and flag insecure schemes, duplicate parameters and sensitive data in query strings.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <div class="brand"><img src="assets/favicon.svg" alt="" width="28" height="28"><div><h1>URL Audit</h1><p>Extract URLs from text or configs and flag insecure schemes, duplicate parameters and sensitive data in query strings.</p></div></div>
+      <span class="badge">Offline · Zero deps</span>
+    </header>
+    <section class="grid">
+      <div class="card">
+        <div class="row"><label for="input">Input</label><div class="tools"><button id="loadBtn" type="button">Load file</button><button id="exampleBtn" type="button">Example</button><button id="clearBtn" type="button">Clear</button></div></div>
+        <textarea id="input" spellcheck="false" placeholder="Paste text or configuration containing URLs…"></textarea>
+        <input type="file" id="fileInput" hidden>
+      </div>
+      <div class="card">
+        <div class="row"><label>Result</label><div class="tools"><button id="formatBtn" type="button">Copy</button><button id="downloadBtn" type="button">Download</button></div></div>
+        <pre id="output">Waiting for input…</pre>
+      </div>
+    </section>
+    <footer>Runs fully in your browser · <a href="README.md">Documentation</a></footer>
+  </main>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
