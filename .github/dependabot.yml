@@ -1,13 +1,10 @@
-# Dependabot config — grouped updates to keep PR noise low
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: weekly
     open-pull-requests-limit: 1
     groups:
       actions:
-        patterns:
-          - "*"
+        patterns: ["*"]
