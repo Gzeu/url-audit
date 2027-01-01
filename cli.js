@@ -14,7 +14,7 @@ try {
 }
 try {
     const r = analyze(raw || '');
-    console.log(asJson ? formatJson(r) : formatText(r));
+    process.stdout.write((asJson ? formatJson(r) : formatText(r)) + '\n');
     if (strict && (r.items || []).some(f => f.level === 'high')) process.exit(1);
 } catch (e) {
     console.error(`Analysis error: ${e.message}`);
