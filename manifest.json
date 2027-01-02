@@ -2,11 +2,46 @@
   "slug": "url-audit",
   "title": "URL Audit",
   "stack": "Node",
+  "version": "1.0.0",
   "description": "Extract URLs from text or configs and flag insecure schemes, duplicate parameters and sensitive data in query strings.",
   "features": "- Parses http/https URLs without external libraries\n- Detects token, key, password, auth and email query parameters\n- Counts hosts and duplicate parameter names\n- JSON output and strict CI gate",
   "usage": "Analyze a file or stdin (text or JSON):\n\n```bash\nnode cli.js sample.txt\nnode cli.js - --json < input.txt\nnode cli.js sample.txt --strict\n```\n\nExit code is `1` in `--strict` mode when a `high` severity finding is present, otherwise `0`.",
   "cliHelp": "node cli.js <path|-> [--json] [--strict] [--max-lines N]",
   "engineApi": "import { analyze, formatText, formatJson } from \"./src/core.js\";\n\nconst report = analyze(sampleText);\nconsole.log(formatText(report));\nconsole.log(formatJson(report));",
   "inputPlaceholder": "Paste text or configuration containing URLs…",
-  "example": "API=http://api.example.com/v1\nCALLBACK=https://example.com/cb?token=abc&token=def&email=a@b.co\nWEBHOOK=https://example.com/hook\n"
+  "example": "API=http://api.example.com/v1\nCALLBACK=https://example.com/cb?token=abc&token=def&email=a@b.co\nWEBHOOK=https://example.com/hook\n",
+  "schemaVersion": 2,
+  "system": {
+    "pipeline": [
+      "ingest",
+      "normalize",
+      "rules",
+      "score",
+      "report",
+      "compare"
+    ],
+    "modules": [
+      "src/rules.js",
+      "src/engine.js",
+      "src/report.js",
+      "src/core.js",
+      "cli.js",
+      "assets/app.js"
+    ],
+    "commands": [
+      "analyze",
+      "check",
+      "diff",
+      "fmt",
+      "init",
+      "help"
+    ],
+    "formats": [
+      "text",
+      "json",
+      "md",
+      "sarif"
+    ],
+    "reportVersion": "1.0.0"
+  }
 }

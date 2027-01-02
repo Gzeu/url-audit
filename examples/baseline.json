@@ -1,0 +1,81 @@
+{
+  "tool": "url-audit",
+  "version": "1.0.0",
+  "summary": "Inspected 3 URLs across 2 hosts.",
+  "metrics": {
+    "urls": 3,
+    "hosts": 2,
+    "findings": 5,
+    "schemes": {
+      "http:": 1,
+      "https:": 2
+    },
+    "bytes": 128,
+    "lines": 4,
+    "checksum": "3f1421c7",
+    "score": 0,
+    "grade": "E",
+    "high": 4,
+    "warn": 1,
+    "info": 0
+  },
+  "score": 0,
+  "grade": "E",
+  "counts": {
+    "high": 4,
+    "warn": 1,
+    "info": 0
+  },
+  "items": [
+    {
+      "id": "INSECURE_SCHEME",
+      "level": "high",
+      "where": "api.example.com",
+      "message": "URL uses http:"
+    },
+    {
+      "id": "SENSITIVE_PARAM",
+      "level": "high",
+      "where": "example.com/cb",
+      "message": "Sensitive value in query parameter 'token'"
+    },
+    {
+      "id": "DUPLICATE_PARAM",
+      "level": "warn",
+      "where": "/cb",
+      "message": "Repeated query parameter 'token'"
+    },
+    {
+      "id": "SENSITIVE_PARAM",
+      "level": "high",
+      "where": "example.com/cb",
+      "message": "Sensitive value in query parameter 'token'"
+    },
+    {
+      "id": "SENSITIVE_PARAM",
+      "level": "high",
+      "where": "example.com/cb",
+      "message": "Sensitive value in query parameter 'email'"
+    }
+  ],
+  "rules": [
+    {
+      "id": "INSECURE_SCHEME",
+      "level": "high",
+      "message": "URL uses http:",
+      "fix": "Review api.example.com and align it with the documented INSECURE_SCHEME rule."
+    },
+    {
+      "id": "SENSITIVE_PARAM",
+      "level": "high",
+      "message": "Sensitive value in query parameter 'token'",
+      "fix": "Review example.com/cb and align it with the documented SENSITIVE_PARAM rule."
+    },
+    {
+      "id": "DUPLICATE_PARAM",
+      "level": "warn",
+      "message": "Repeated query parameter 'token'",
+      "fix": "Review /cb and align it with the documented DUPLICATE_PARAM rule."
+    }
+  ]
+}
