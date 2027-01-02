@@ -1,0 +1,3 @@
+API=http://api.example.com/v1
+CALLBACK=https://example.com/cb?token=abc&token=def&email=a@b.co
+WEBHOOK=https://example.com/hook
